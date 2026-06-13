@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Roller</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <script defer src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="./assets/js-confetti.browser.js"></script>
+</head>
+
+<body>
+    <main>
+        <div class="content">
+            <header class="header">
+                <div class="hamburger-menu" id="empty-header"></div>
+                <div class="head-text">
+                    <h1>Welcome to Dice Roller</h1>
+                </div>
+                
+                <div class="dropdown">
+                    <button class="material-symbols-outlined hamburger-menu" id="hamburger-menu" onclick="getDropdown()">menu</button>
+                    <ul>
+                        <li><a href="/initiative">Initiative Tracker</a></li>
+                        <li><div class="material-symbols-outlined" id="volume-label">volume_up</div><input type="range" id="volume-range" min="0" max="100" value="50"></li>
+                    </ul>
+                </div>
+                
+            </header>
+            
+
+            <div class="mid-section">
+                <div class="left-hand">
+                    <div class="header-items">
+                        <label for="username">Name:</label>
+                        <input id="username" placeholder="Username", value="Unknown Roller" autocomplete="username">
+
+                        <label class="switch">
+                            <input type="checkbox" id="darkmode-checkbox">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+
+                    <div class="preset-rolls">
+                        <!-- <h3>Quick Clicks:</h3> -->
+                        <fieldset>
+                            <legend>Quick Clicks</legend>
+                            <button onclick="sendMessage('/roll 4');">4</button>
+                            <button onclick="sendMessage('/roll 6');">6</button>
+                            <button onclick="sendMessage('/roll 8');">8</button>
+                            <button onclick="sendMessage('/roll 10');">10</button>
+                            <button onclick="sendMessage('/roll 12');">12</button>
+                            <button onclick="sendMessage('/roll 20');">20</button>
+                        </fieldset>
+                    </div>
+
+                    <button class="material-symbols-outlined" id="show-custom" onclick="hideCustomDie()">keyboard_arrow_down</button>
+                    <div id="custom-die">
+                        <div class="add-die-controls">
+                            <button onclick="addDie(4);">Add d4</button>
+                            <button onclick="addDie(8);">Add d8</button>
+                            <button onclick="addDie(10);">Add d10</button>
+                            <button onclick="addDie(20);">Add d20</button>
+                            <div class="add-custom">
+                                <input type="number" id="add-dice-custom" placeholder="Add Custom Dice">
+                                <button onclick="addDie(document.getElementById('add-dice-custom').value);">Add Dice</button>
+                            </div>
+                            
+                        </div> 
+
+                        <div id="select-box"></div>
+                        <div class="select-box-controls">
+                            <button id="roll-die" onclick="rollSelectedDie()">Roll Die!</button>
+                            <button id="clear-selected" onclick="clearDie()">Clear All</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-hand">
+                    <audio class="hidden" src=""></audio>
+                    <div id="chat"></div>
+                </div>
+            </div>
+            
+            
+
+            
+        </div>
+    </main>
+</body>
+
+</html>

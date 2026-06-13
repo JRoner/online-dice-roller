@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<body>
+    <form id="ai-form" action="/midterm" action="post">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" class="item">
+        <label for="year">Year:</label>
+        <input type="number" name="year" class="item">
+        <label for="amount">How much AI do you use:</label>
+        <div>
+            <input type="radio" value="a lot" name="amount">
+            <label>A lot</label>
+        </div>
+        <div>
+            <input type="radio" value="some" name="amount">
+            <label for="a-lot">Some</label>
+        </div>
+        <div>
+            <input type="radio" value="none" name="amount">
+            <label for="a-lot">None</label>
+        </div>
+        <button type="submit">Submit</button>
+        
+    </form>
+
+    <style>
+        #ai-form{
+            display: flex;
+            flex-direction: column;
+            width: fit-content;
+            margin:auto;
+            padding: 25px;
+        }
+
+        .item{
+            margin-bottom: 20px;
+        }
+    </style>
+
+</body>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initiative Order</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <link rel="stylesheet" href="init-style.css">
+    <script defer src="init-script.js"></script>
+</head>
+
+<body>
+    <div class="content">
+        <header class="header">
+            <nav class="header-nav" aria-label="Primary">
+                <a class="nav-link" href="/">Dice Roller</a>
+                <a class="nav-link active" href="/initiative">Initiative Tracker</a>
+            </nav>
+            <div class="head-text">
+                <h1>Initiative Tracker</h1>
+            </div>
+        </header>
+
+        <main class="tracker-panel">
+            <div class="panel-title-row">
+                <h2><span class="material-symbols-outlined" aria-hidden="true">format_list_numbered</span>Combat Order</h2>
+                <div class="toolbar">
+                    <button class="add-row" onclick="addRow();">Add Row</button>
+                    <button class="clear-rows" onclick="clearRows();">Clear Rows</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table id="init-table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Initiative</th>
+                            <th>Name</th>
+                            <th>HP</th>
+                            <th>AC</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>

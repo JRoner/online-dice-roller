@@ -1,0 +1,130 @@
+:root{
+  --bg-color: #333;
+  --txt-color: #fff;
+  --box-shadow: rgba(0, 0, 0, .2) 0 3px 5px -1px,rgba(0, 0, 0, .14) 0 6px 10px 0,rgba(0, 0, 0, .12) 0 1px 18px 0;
+
+  --muted: #a7adbb;
+  --radius: 14px;
+  --radius-lg: 22px;
+
+  --bg-color: #2b2b2b;
+  --panel: #333333;
+  --panel-2: #252525;
+  --panel-hover: #454545;
+  --border-color: #464646;
+
+  --txt-muted: #B5B5B5;
+  --accent-color: #5C7CFA;
+  --accent-hover: #7795FF;
+  --accent-soft: #3E5FD9;
+  --success-color: #4AE374;
+  --error-color: #FF5C5C;
+  --warn-color: #FFD15C;
+}
+
+body{
+  background-color: var(--bg-color);
+  color: var(--txt-color);
+  margin: auto;
+  margin-top: 15px;
+  font-family: "Google Sans", Roboto, Arial, sans-serif, verdana, arial, helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 18px;
+  /* max-width: 480px; */
+}
+
+.content{
+  background-color: var(--panel);
+  max-width: 1000px;
+  margin: auto;
+  padding: 2rem;
+  min-height: 90dvh;
+  display: block;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+}
+
+/* #init-table {
+  width: 100%;
+  
+  border: 1px solid #474747;
+  border-radius: 0.25rem; 
+} */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+
+th, td {
+  border: 1px solid var(--txt-color);
+  padding: 0;
+  text-align: left;
+  vertical-align: middle; 
+  box-sizing: border-box;
+}
+
+th {
+  text-align: center;
+  padding: 0.5rem 0;
+}
+
+.init-roll{
+  background-color: var(--panel-2);
+  color: var(--txt-color);
+  width: 75%;
+  height: 40px;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  border: none;
+}
+
+.init-button {
+  width: 25%;
+  height: 40px;
+  padding: 0;
+  box-sizing: border-box;     
+  border: none;
+  cursor: pointer;
+}
+
+.init-name, .init-HP, .init-AC{
+  background-color: var(--panel-2);
+  color: var(--txt-color);
+  width: 100%;
+  height: 40px;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  display: block;
+  border: none;
+}
+
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+tr[draggable="true"] {
+  cursor: grab;
+}
+
+tr.dragging {
+  opacity: 0.75;
+}
+
+/* drag handle styling */
+.drag-handle-cell {
+  width: 36px;
+  text-align: center;
+  /* padding: 6px; */
+}
+.drag-handle {
+  display: inline-block;
+  cursor: grab;
+  user-select: none;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: var(--panel-2);
+}
+.drag-handle:active { cursor: grabbing; }

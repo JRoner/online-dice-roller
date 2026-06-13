@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Roller</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <script defer src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="./assets/js-confetti.browser.js"></script>
+</head>
+
+<body>
+    <main>
+        <div class="content">
+            <header class="header">
+                <nav class="header-nav" aria-label="Primary">
+                    <a class="nav-link active" href="/">Dice Roller</a>
+                    <a class="nav-link" href="/initiative">Initiative Tracker</a>
+                </nav>
+                <div class="head-text">
+                    <h1>Dice Roller</h1>
+                </div>
+                
+                <div class="dropdown header-actions">
+                    <button class="material-symbols-outlined hamburger-menu" id="hamburger-menu" onclick="getDropdown()">menu</button>
+                    <ul>
+                        <li><div class="material-symbols-outlined" id="volume-label">volume_up</div><input type="range" id="volume-range" min="0" max="100" value="50"></li>
+                    </ul>
+                </div>
+                
+            </header>
+            
+
+            <div class="mid-section">
+                <div class="left-hand">
+                    <section class="panel player-profile">
+                        <label for="username">Player Profile</label>
+                        <input id="username" placeholder="Username", value="Unknown Roller" autocomplete="username">
+                    </section>
+
+                    <section class="panel preset-rolls">
+                        <fieldset>
+                            <legend>Quick Roll</legend>
+                            <button onclick="sendMessage('/roll 4');"><span class="die-icon">△</span><span>D4</span></button>
+                            <button onclick="sendMessage('/roll 6');"><span class="die-icon">□</span><span>D6</span></button>
+                            <button onclick="sendMessage('/roll 8');"><span class="die-icon">⬟</span><span>D8</span></button>
+                            <button onclick="sendMessage('/roll 10');"><span class="die-icon">◇</span><span>D10</span></button>
+                            <button onclick="sendMessage('/roll 12');"><span class="die-icon">⬡</span><span>D12</span></button>
+                            <button onclick="sendMessage('/roll 20');"><span class="die-icon">▦</span><span>D20</span></button>
+                        </fieldset>
+                    </section>
+
+                    <section class="panel dice-tray-panel">
+                        <div class="panel-title-row">
+                            <h2><span class="material-symbols-outlined" aria-hidden="true">auto_fix_high</span>Dice Tray</h2>
+                            <div class="tray-actions">
+                                <button class="text-button" onclick="clearDie()">Clear All</button>
+                                <button class="material-symbols-outlined icon-button" id="show-custom" onclick="hideCustomDie()">keyboard_arrow_down</button>
+                            </div>
+                        </div>
+                        <div id="custom-die">
+                        <div id="select-box" aria-live="polite">
+                            <span class="empty-tray">Add dice to construct a roll...</span>
+                        </div>
+                        <div class="add-die-controls">
+                            <button onclick="addDie(4);">d4</button>
+                            <button onclick="addDie(6);">d6</button>
+                            <button onclick="addDie(8);">d8</button>
+                            <button onclick="addDie(10);">d10</button>
+                            <button onclick="addDie(12);">d12</button>
+                            <button onclick="addDie(20);">d20</button>
+                            <div class="add-custom">
+                                <span>+</span>
+                                <input type="number" id="add-dice-custom" placeholder="Add Custom Dice">
+                                <button onclick="addDie(document.getElementById('add-dice-custom').value);">Add</button>
+                            </div>
+                            
+                        </div> 
+
+                        <div class="select-box-controls">
+                            <button id="roll-die" onclick="rollSelectedDie()">Roll Combination</button>
+                        </div>
+                        </div>
+                    </section>
+
+                    <section class="stats-grid" aria-label="Roll statistics">
+                        <article class="stat-card">
+                            <h2>Total Rolls</h2>
+                            <strong id="total-rolls">0</strong>
+                        </article>
+                        <article class="stat-card">
+                            <h2>Last Result</h2>
+                            <strong id="last-result">-</strong>
+                        </article>
+                        <article class="stat-card">
+                            <h2>Luck Factor</h2>
+                            <div class="luck-row">
+                                <strong id="luck-factor">0%</strong>
+                                <div class="luck-meter" aria-hidden="true"><span id="luck-factor-bar"></span></div>
+                            </div>
+                        </article>
+                    </section>
+                </div>
+
+                <section class="right-hand panel roll-log-panel">
+                    <div class="roll-log-header">
+                        <h2><span class="material-symbols-outlined" aria-hidden="true">history</span>Roll Log</h2>
+                        <button class="material-symbols-outlined icon-button" onclick="clearLocalRollLog()">delete_sweep</button>
+                    </div>
+                    <audio class="hidden" src=""></audio>
+                    <div id="chat">
+                        <div class="empty-log" id="empty-log">
+                            <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
+                            <p>No rolls yet. Start the campaign by casting your dice.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            
+
+            
+        </div>
+    </main>
+</body>
+
+</html>
