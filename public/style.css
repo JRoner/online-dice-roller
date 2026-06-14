@@ -29,9 +29,7 @@
 body {
   min-height: 100dvh;
   margin: 0;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(51, 154, 240, 0.12), transparent 23rem),
-    var(--surface);
+  background: var(--surface);
   color: var(--on-surface);
   font-family: "Inter", Arial, sans-serif;
   font-size: 16px;
@@ -63,7 +61,7 @@ button {
   align-items: center;
   min-height: 72px;
   margin: 0 calc(-32px - max(0px, (100vw - 1440px) / 2)) 40px;
-  padding: 0 max(32px, calc((100vw - 1440px) / 2 + 32px));
+  padding: 0 32px;
   background: rgba(13, 14, 17, 0.9);
   border-bottom: 1px solid rgba(157, 202, 255, 0.16);
   box-shadow: 0 12px 24px rgba(13, 14, 17, 0.22);
@@ -170,6 +168,25 @@ button {
   gap: 10px;
   align-items: center;
   padding: 8px;
+}
+
+.header ul li a {
+  width: 100%;
+  color: var(--on-surface);
+  font-family: "Geist", "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.header ul li a:hover {
+  color: var(--primary);
+}
+
+.header ul li.menu-nav-item {
+  display: none;
 }
 
 #volume-range {
@@ -568,15 +585,14 @@ input[type="number"]::-webkit-inner-spin-button {
   }
 
   .header {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
     gap: 16px;
     margin: 0 -16px 24px;
     padding: 12px 16px;
   }
 
   .head-text {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    grid-column: 2;
     width: 100%;
   }
 
@@ -585,14 +601,16 @@ input[type="number"]::-webkit-inner-spin-button {
   }
 
   .header-actions {
-    grid-column: 2;
-    grid-row: 1;
+    grid-column: 3;
+    justify-self: end;
   }
 
   .header-nav {
-    grid-column: 1;
-    gap: 16px;
-    overflow-x: auto;
+    display: none;
+  }
+
+  .header ul li.menu-nav-item {
+    display: flex;
   }
 
   .mid-section {
@@ -605,6 +623,20 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 
 @media (max-width: 700px) {
+  .nav-link {
+    font-size: 12px;
+  }
+
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .hamburger-menu,
+  .icon-button {
+    width: 36px;
+    height: 36px;
+  }
+
   .preset-rolls fieldset,
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

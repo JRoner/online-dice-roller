@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
-    <link rel="stylesheet" href="init-style.css">
-    <script defer src="init-script.js"></script>
+    <link rel="stylesheet" href="init-style.css?v=5">
+    <script defer src="init-script.js?v=5"></script>
 </head>
 
 <body>
@@ -22,6 +22,13 @@
             </nav>
             <div class="head-text">
                 <h1>Initiative Tracker</h1>
+            </div>
+            <div class="dropdown header-actions">
+                <button class="material-symbols-outlined hamburger-menu" id="hamburger-menu" onclick="getDropdown()">menu</button>
+                <ul>
+                    <li><a href="/">Dice Roller</a></li>
+                    <li><a href="/initiative">Initiative Tracker</a></li>
+                </ul>
             </div>
         </header>
 

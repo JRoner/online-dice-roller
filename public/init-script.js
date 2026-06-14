@@ -1,11 +1,84 @@
-const ws = new WebSocket("ws://" + window.location.host + "/ws");
-// ws.onopen = function() {
-//     sendMessage("/connect");
-// };
-
 const NUM_START_ROWS = 4;
 
 var queue = [];
+let ws;
+let reconnectTimer;
+let reconnectDelay = 1000;
+let pendingMessages = [];
+
+connectWebSocket();
+
+function getWebSocketUrl() {
+    const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+    return protocol + "//" + window.location.host + "/ws";
+}
+
+function connectWebSocket(forceReconnect = false) {
+    if (!forceReconnect && ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
+        return;
+    }
+
+    if (reconnectTimer) {
+        clearTimeout(reconnectTimer);
+        reconnectTimer = undefined;
+    }
+
+    if (forceReconnect && ws) {
+        ws.onclose = null;
+        ws.close();
+    }
+
+    ws = new WebSocket(getWebSocketUrl());
+
+    ws.onopen = function() {
+        reconnectDelay = 1000;
+        flushPendingMessages();
+    };
+
+    ws.onclose = (event) => {
+        console.log('WebSocket disconnected:', event);
+        scheduleReconnect();
+    };
+
+    ws.onerror = (event) => {
+        console.error('WebSocket error:', event);
+        ws.close();
+    };
+
+    ws.onmessage = handleSocketMessage;
+}
+
+function scheduleReconnect() {
+    if (reconnectTimer) {
+        return;
+    }
+
+    reconnectTimer = setTimeout(() => {
+        reconnectTimer = undefined;
+        connectWebSocket();
+        reconnectDelay = Math.min(reconnectDelay * 2, 10000);
+    }, reconnectDelay);
+}
+
+function flushPendingMessages() {
+    while (pendingMessages.length > 0 && ws?.readyState === WebSocket.OPEN) {
+        ws.send(pendingMessages.shift());
+    }
+}
+
+function reconnectIfSocketClosed() {
+    if (!ws || ws.readyState === WebSocket.CLOSED || ws.readyState === WebSocket.CLOSING) {
+        connectWebSocket();
+    }
+}
+
+window.addEventListener("pageshow", reconnectIfSocketClosed);
+window.addEventListener("online", reconnectIfSocketClosed);
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+        reconnectIfSocketClosed();
+    }
+});
 
 document.addEventListener('DOMContentLoaded', function(){
     var table = document.getElementById("init-table");
@@ -118,11 +191,25 @@ function clearRows() {
     tableBody.innerHTML = "";
 }
 
+function getDropdown(){
+    const menu = document.querySelector('.dropdown ul');
+    if (!menu) return;
+    menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+}
+
 function sendMessage(textParam) {
     // const username = document.getElementById("username").value;
     const username = "Initiative Table"
     const text = textParam !== undefined ? textParam: "undefined text"
-    ws.send(JSON.stringify({ username, text }));
+    const payload = JSON.stringify({ username, text });
+
+    if (ws?.readyState === WebSocket.OPEN) {
+        ws.send(payload);
+    }
+    else {
+        pendingMessages.push(payload);
+        connectWebSocket(true);
+    }
 
     // if (textParam.includes("/init")){
     //     if (getRandomInteger(0, 1) == 0){
@@ -136,7 +223,7 @@ function sendMessage(textParam) {
 }
 
 
-ws.onmessage = function(event) {
+function handleSocketMessage(event) {
     const msg = JSON.parse(event.data);
     console.log(msg.username);
     console.log(msg.text);
@@ -152,4 +239,4 @@ ws.onmessage = function(event) {
             }
         }
     }
-};
+}

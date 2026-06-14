@@ -8,9 +8,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=6">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
-    <script defer src="script.js"></script>
+    <script defer src="script.js?v=6"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
     <script src="./assets/js-confetti.browser.js"></script>
 </head>
@@ -30,6 +30,8 @@
                 <div class="dropdown header-actions">
                     <button class="material-symbols-outlined hamburger-menu" id="hamburger-menu" onclick="getDropdown()">menu</button>
                     <ul>
+                        <li class="menu-nav-item"><a href="/">Dice Roller</a></li>
+                        <li class="menu-nav-item"><a href="/initiative">Initiative Tracker</a></li>
                         <li><div class="material-symbols-outlined" id="volume-label">volume_up</div><input type="range" id="volume-range" min="0" max="100" value="50"></li>
                     </ul>
                 </div>
@@ -47,12 +49,12 @@
                     <section class="panel preset-rolls">
                         <fieldset>
                             <legend>Quick Roll</legend>
-                            <button onclick="sendMessage('/roll 4');"><span class="die-icon">△</span><span>D4</span></button>
-                            <button onclick="sendMessage('/roll 6');"><span class="die-icon">□</span><span>D6</span></button>
-                            <button onclick="sendMessage('/roll 8');"><span class="die-icon">⬟</span><span>D8</span></button>
-                            <button onclick="sendMessage('/roll 10');"><span class="die-icon">◇</span><span>D10</span></button>
-                            <button onclick="sendMessage('/roll 12');"><span class="die-icon">⬡</span><span>D12</span></button>
-                            <button onclick="sendMessage('/roll 20');"><span class="die-icon">▦</span><span>D20</span></button>
+                            <button onclick="sendMessage('/roll 4');"><span class="material-symbols-outlined die-icon">change_history</span><span>D4</span></button>
+                            <button onclick="sendMessage('/roll 6');"><span class="material-symbols-outlined die-icon">crop_square</span><span>D6</span></button>
+                            <button onclick="sendMessage('/roll 8');"><span class="material-symbols-outlined die-icon">casino</span><span>D8</span></button>
+                            <button onclick="sendMessage('/roll 10');"><span class="material-symbols-outlined die-icon">pentagon</span><span>D10</span></button>
+                            <button onclick="sendMessage('/roll 12');"><span class="material-symbols-outlined die-icon">hexagon</span><span>D12</span></button>
+                            <button onclick="sendMessage('/roll 20');"><span class="material-symbols-outlined die-icon">token</span><span>D20</span></button>
                         </fieldset>
                     </section>
 
@@ -77,7 +79,7 @@
                             <button onclick="addDie(20);">d20</button>
                             <div class="add-custom">
                                 <span>+</span>
-                                <input type="number" id="add-dice-custom" placeholder="Add Custom Dice">
+                                <input type="number" id="add-dice-custom" placeholder="Custom">
                                 <button onclick="addDie(document.getElementById('add-dice-custom').value);">Add</button>
                             </div>
                             

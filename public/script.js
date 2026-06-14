@@ -1,5 +1,3 @@
-const ws = new WebSocket("ws://" + window.location.host + "/ws");
-
 var audio = document.getElementsByClassName('hidden')[0]
 const HEADER_TEXT = "Dice Roller"
 const rollStats = {
@@ -9,23 +7,90 @@ const rollStats = {
     sideSum: 0,
 };
 let rollEffectsEnabled = false;
+let localStatsEnabled = false;
+let ws;
+let reconnectTimer;
+let reconnectDelay = 1000;
+let pendingMessages = [];
 
 audio.volume = 0.4; 
 
-ws.onopen = function() {
-    sendMessage("/connect");
-};
+function getWebSocketUrl() {
+    const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+    return protocol + "//" + window.location.host + "/ws";
+}
 
-ws.onclose = (event) => {
-    console.log('WebSocket disconnected:', event);
-    setTimeout(connectWebSocket, 1000); // Reconnect after 3 seconds
-};
+function connectWebSocket(forceReconnect = false) {
+    if (!forceReconnect && ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
+        return;
+    }
 
-ws.onerror = (event) => {
-    console.error('WebSocket error:', event);
-};
+    if (reconnectTimer) {
+        clearTimeout(reconnectTimer);
+        reconnectTimer = undefined;
+    }
 
-ws.onmessage = function(event) {
+    if (forceReconnect && ws) {
+        ws.onclose = null;
+        ws.close();
+    }
+
+    rollEffectsEnabled = false;
+    localStatsEnabled = false;
+    ws = new WebSocket(getWebSocketUrl());
+
+    ws.onopen = function() {
+        reconnectDelay = 1000;
+        sendMessage("/connect");
+        flushPendingMessages();
+    };
+
+    ws.onclose = (event) => {
+        console.log('WebSocket disconnected:', event);
+        scheduleReconnect();
+    };
+
+    ws.onerror = (event) => {
+        console.error('WebSocket error:', event);
+        ws.close();
+    };
+
+    ws.onmessage = handleSocketMessage;
+}
+
+function scheduleReconnect() {
+    if (reconnectTimer) {
+        return;
+    }
+
+    reconnectTimer = setTimeout(() => {
+        reconnectTimer = undefined;
+        connectWebSocket();
+        reconnectDelay = Math.min(reconnectDelay * 2, 10000);
+    }, reconnectDelay);
+}
+
+function flushPendingMessages() {
+    while (pendingMessages.length > 0 && ws?.readyState === WebSocket.OPEN) {
+        ws.send(pendingMessages.shift());
+    }
+}
+
+function reconnectIfSocketClosed() {
+    if (!ws || ws.readyState === WebSocket.CLOSED || ws.readyState === WebSocket.CLOSING) {
+        connectWebSocket();
+    }
+}
+
+window.addEventListener("pageshow", reconnectIfSocketClosed);
+window.addEventListener("online", reconnectIfSocketClosed);
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+        reconnectIfSocketClosed();
+    }
+});
+
+function handleSocketMessage(event) {
     const msg = JSON.parse(event.data);
     const formattedText = msg.text.replace(/\n/g, "<br>");
     const now = new Date()
@@ -66,6 +131,7 @@ ws.onmessage = function(event) {
     const parsedRolls = extractRolls(msg.text);
     if (msg.username === "System" && msg.text === document.getElementById("username").value + " has connected!") {
         rollEffectsEnabled = true;
+        localStatsEnabled = true;
     }
 
     if (rollEffectsEnabled && parsedRolls.length === 1) {
@@ -98,10 +164,11 @@ ws.onmessage = function(event) {
     }
 
     updateRollStatsFromMessage(msg, parsedRolls);
-};
+}
 
 document.getElementById("username").addEventListener("change", function() {
     localStorage.setItem("username", this.value);
+    resetRollStats();
 });
 
 document.getElementById("volume-range").addEventListener("input", function() {
@@ -129,6 +196,7 @@ window.addEventListener("DOMContentLoaded", function() {
         document.getElementById("volume-label").innerText = volumeText;
     }
 
+    connectWebSocket();
 
 });
 
@@ -136,9 +204,17 @@ window.addEventListener("DOMContentLoaded", function() {
 function sendMessage(textParam) {
     const username = document.getElementById("username").value;
     const text = textParam !== undefined ? textParam: "undefined text"
-    ws.send(JSON.stringify({ username, text }));
+    const payload = JSON.stringify({ username, text });
 
-    if (textParam.includes("/roll")){
+    if (ws?.readyState === WebSocket.OPEN) {
+        ws.send(payload);
+    }
+    else {
+        pendingMessages.push(payload);
+        connectWebSocket(true);
+    }
+
+    if (text.includes("/roll")){
         if (getRandomInteger(0, 1) == 0){
             audio.src = 'assets/die1.mp3';
         }
@@ -221,7 +297,7 @@ function renderEmptyTrayState() {
 }
 
 function updateRollStatsFromMessage(msg, parsedRolls) {
-    if (!msg?.text || msg.text.startsWith("Error")) {
+    if (!shouldTrackLocalRoll(msg)) {
         return;
     }
 
@@ -239,6 +315,14 @@ function updateRollStatsFromMessage(msg, parsedRolls) {
     rollStats.sideSum += sideTotal;
 
     renderRollStats();
+}
+
+function shouldTrackLocalRoll(msg) {
+    if (!localStatsEnabled || !msg?.text || msg.text.startsWith("Error")) {
+        return false;
+    }
+
+    return msg.username === document.getElementById("username").value;
 }
 
 function extractRolls(text) {
@@ -288,6 +372,10 @@ function clearLocalRollLog() {
         </div>
     `;
 
+    resetRollStats();
+}
+
+function resetRollStats() {
     rollStats.totalRolls = 0;
     rollStats.lastResult = "-";
     rollStats.rolledSum = 0;
